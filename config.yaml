@@ -1,0 +1,23 @@
+# Hashfor Email Sender settings (also editable in the web app → Settings)
+sender:
+  name: Hashfor Team
+  email: raamizriaz111@gmail.com
+  reply_to: ''
+company:
+  name: Hashfor
+  website: https://www.hashfor.com
+  address: Askari 4
+score_bands:
+  low_below: 50
+  high_from: 70
+audit:
+  max_pages: 20
+  timeout_minutes: 15
+  retries: 1
+sending:
+  daily_limit: 40
+  delay_seconds_min: 60
+  delay_seconds_max: 180
+  score_image: true
+  attach_pdf_report: false
+  skip_already_contacted: true

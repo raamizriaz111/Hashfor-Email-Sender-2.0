@@ -1,0 +1,18 @@
+Subject: {{ business_name }} is invisible to AI search ({{ score }}/100)
+---
+<p style="margin:0 0 14px 0;">{{ greeting }},</p>
+
+<p style="margin:0 0 14px 0;">When someone asks ChatGPT or Google's AI for the best {{ category or "business" }}{% if city %} in {{ city }}{% endif %},
+{{ business_name }} isn't showing up. We audited <a href="{{ website }}" style="color:#354f52;font-weight:600;">{{ domain }}</a>
+and it scored just <b>{{ score }}/100</b> for AI visibility, so those customers are going to your competitors instead.</p>
+
+<p style="margin:0 0 22px 0;">The good news: every gap we found is fixable, and Hashfor fixes it for you.
+Reply <b>"YES"</b> and I'll send your free fix plan.</p>
+
+{{ score_image }}
+
+{{ cta_button }}
+
+<p style="margin:26px 0 0 0;">Best,<br>
+<b>{{ sender_name }}</b><br>
+<span style="color:#636363;">{{ company_name }} · <a href="{{ company_website }}" style="color:#354f52;">{{ company_website_display }}</a></span></p>

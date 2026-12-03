@@ -1,0 +1,8 @@
+gradio_client>=2.0
+reportlab>=4.0
+python-dotenv>=1.0
+PyYAML>=6.0
+Jinja2>=3.1
+certifi
+Pillow>=10.0
+Flask>=3.0

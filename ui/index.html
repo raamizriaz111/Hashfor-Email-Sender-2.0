@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashfor Email Sender</title>
+<link rel="icon" href="https://www.hashfor.com/hashfor-Brand-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc; --card:#fff; --ink:#1e1b1b; --ink2:#3b4449; --muted:#636363; --faint:#9aa3a7; --line:#e5e7eb; --line2:#eef0f2;
+  --slate:#2f3e46; --pine:#354f52; --sage:#52796f; --sage2:#84a98c; --mist:#cad2c5; --mist2:#eef3ef;
+  --low:#d4684c; --low-bg:#fdf0ec; --med:#c58a1c; --med-bg:#fdf6e7; --high:#3f8f63; --high-bg:#eaf6ef;
+  --err:#c0392b; --err-bg:#fdecea;
+  --grad:linear-gradient(135deg,#2f3e46 0%,#52796f 55%,#84a98c 100%);
+  --r:14px; --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(53,79,82,.06);
+  --head:"Plus Jakarta Sans","Avenir Next",Poppins,system-ui,sans-serif; --body:Poppins,"Avenir Next",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5}
+a{color:var(--pine)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.01em}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px;background:#fff;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{font-family:var(--head);font-size:18px;letter-spacing:1.5px;color:var(--slate)}
+.brand small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.2px;margin-top:-2px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
+.nav a svg{width:18px;height:18px;flex:none;color:var(--faint)}
+.nav a:hover{background:var(--mist2)}
+.nav a.on{background:var(--slate);color:#fff}
+.nav a.on svg{color:var(--mist)}
+.nav .count{margin-left:auto;font-size:11px;background:var(--mist2);color:var(--pine);border-radius:999px;padding:1px 8px}
+.nav a.on .count{background:rgba(255,255,255,.18);color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;font-size:12px;color:var(--muted)}
+.live{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--mist2);color:var(--pine);font-weight:500;margin-bottom:12px;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage2);flex:none}
+.dot.pulse{animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(82,121,111,.55)}70%{box-shadow:0 0 0 8px rgba(82,121,111,0)}100%{box-shadow:0 0 0 0 rgba(82,121,111,0)}}
+
+/* main */
+main{padding:28px 34px 60px;min-width:0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.top h1{font-size:26px}
+.top p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line2)}
+.card-h h3{font-size:15px}
+.card-b{padding:18px 20px}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g-run{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
+.g-leads{grid-template-columns:minmax(240px,320px) minmax(0,1fr)}
+.g-tpl{grid-template-columns:minmax(360px,1fr) minmax(380px,1fr)}
+.muted{color:var(--muted)} .small{font-size:12.5px} .tiny{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}
+.spacer{flex:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:13.5px;cursor:pointer;transition:transform .05s,background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{border-color:#cfd6d3;background:#fbfcfc}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--slate);border-color:var(--slate);color:#fff}
+.btn.primary:hover{background:#26343b}
+.btn.danger{color:var(--err);border-color:#f1c9c4}
+.btn.danger:hover{background:var(--err-bg)}
+.btn.lg{padding:12px 24px;font-size:14.5px}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg{width:16px;height:16px}
+
+/* forms */
+label.f{display:block;margin-bottom:14px}
+label.f>span{display:block;font-size:12.5px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+label.f>small{display:block;color:var(--muted);font-size:11.5px;margin-top:5px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.in:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(82,121,111,.15)}
+textarea.in{resize:vertical;min-height:120px}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;min-height:380px}
+.seg{display:grid;gap:8px}
+.seg button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.seg button b{display:block;font-family:var(--head);font-size:14px}
+.seg button span{color:var(--muted);font-size:12.5px}
+.seg button i{width:18px;height:18px;border-radius:50%;border:2px solid #c7cdcf;flex:none;margin-top:2px;position:relative}
+.seg button.on{border-color:var(--sage);background:var(--mist2)}
+.seg button.on i{border-color:var(--sage)}
+.seg button.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--sage)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.toggle:first-child{border-top:0}
+.sw{position:relative;width:40px;height:23px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#d5dbd9;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span::after{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--sage)}
+.sw input:checked+span::after{transform:translateX(17px)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.low{background:var(--low-bg);color:var(--low)}.chip.medium{background:var(--med-bg);color:var(--med)}.chip.high{background:var(--high-bg);color:var(--high)}
+.chip.sent{background:var(--high-bg);color:var(--high)}.chip.test_sent{background:#eaf1fb;color:#2f5f9a}.chip.previewed{background:#f1f2f4;color:#55606a}
+.chip.audit_failed,.chip.send_failed,.chip.failed{background:var(--err-bg);color:var(--err)}
+.chip.queued{background:#f1f2f4;color:#8a949a}.chip.auditing,.chip.audited,.chip.sending{background:var(--mist2);color:var(--pine)}
+.chip .d{width:6px;height:6px;border-radius:50%;background:currentColor}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;border-radius:8px;font-family:var(--head);font-weight:700;font-size:13px}
+.score.low{background:var(--low-bg);color:var(--low)}.score.medium{background:var(--med-bg);color:var(--med)}.score.high{background:var(--high-bg);color:var(--high)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:18px;background:var(--grad);color:#fff;padding:26px 28px;box-shadow:0 8px 24px rgba(53,79,82,.25)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:20px 20px}
+.hero::after{content:"";position:absolute;width:620px;height:520px;right:-200px;top:-300px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.14),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.hero .lbl{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:600}
+.hero h2{font-size:20px;margin-top:4px}
+.hero .big{font-family:var(--head);font-size:56px;font-weight:700;line-height:1;margin-top:18px}
+.hero .big small{font-size:18px;color:rgba(255,255,255,.65);font-weight:600;margin-left:6px}
+.hero .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);font-size:12.5px;font-weight:500}
+.hero-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.hero-tile{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:12px 14px}
+.hero-tile span{display:block;font-size:12px;color:rgba(255,255,255,.72)}
+.hero-tile b{font-family:var(--head);font-size:22px}
+.ring{width:150px;height:150px;position:relative;flex:none}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .c b{font-family:var(--head);font-size:34px;line-height:1}
+.ring .c span{font-size:11.5px;color:rgba(255,255,255,.75)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);background:#fcfcfd;position:sticky;top:0;z-index:1}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr.click{cursor:pointer;transition:background .1s}
+.tbl tr.click:hover td{background:#f7faf8}
+.tbl .t-main{font-weight:600;color:var(--ink)}
+.tbl .t-sub{color:var(--muted);font-size:12px}
+.scroll{max-height:560px;overflow:auto;max-width:100%}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty svg{width:40px;height:40px;color:var(--mist);margin-bottom:8px}
+
+/* misc */
+.bar{height:8px;border-radius:999px;background:var(--line2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--sage);transition:width .4s}
+.bar.thick{height:12px}
+.drop{border:2px dashed #cfd8d4;border-radius:16px;padding:34px 20px;text-align:center;background:#fbfcfb;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--sage);background:var(--mist2)}
+.drop svg{width:38px;height:38px;color:var(--sage2)}
+.drop b{display:block;font-family:var(--head);font-size:15px;margin-top:6px}
+.check{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line2)}
+.check:first-child{border-top:0}
+.check .ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.check .ic.ok{background:var(--high-bg);color:var(--high)}.check .ic.no{background:var(--med-bg);color:var(--med)}
+.check .ic svg{width:14px;height:14px}
+.logbox{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.7;max-height:260px;overflow:auto;background:#fbfcfc;border-top:1px solid var(--line2);padding:12px 20px}
+.logbox .l-warn{color:var(--med)}.logbox .l-error{color:var(--err)}.logbox .l-muted{color:var(--faint)}
+.logbox time{color:var(--faint);margin-right:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.tab.on{background:var(--slate);border-color:var(--slate);color:#fff}
+.tab .n{font-size:11px;opacity:.75}
+.ph{display:flex;flex-wrap:wrap;gap:6px}
+.ph button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;cursor:pointer;color:var(--pine)}
+.ph button:hover{background:var(--mist2);border-color:var(--mist)}
+iframe.mail{width:100%;border:0;border-radius:12px;background:#f8fafc;display:block}
+.band-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:12px;font-weight:600;margin:4px 0 16px}
+.band-bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.band-bar .b-low{background:var(--low-bg);color:var(--low)}.band-bar .b-med{background:var(--med-bg);color:var(--med)}.band-bar .b-high{background:var(--high-bg);color:var(--high)}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;background:var(--med-bg);color:#7a5810;font-size:13px}
+.notice.info{background:var(--mist2);color:var(--pine)}
+.notice svg{width:18px;height:18px;flex:none;margin-top:1px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.kbd{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--mist2);padding:1px 6px;border-radius:5px}
+.sticky-save{position:sticky;bottom:16px;display:flex;justify-content:flex-end;gap:10px;margin-top:18px;pointer-events:none}
+.sticky-save>*{pointer-events:auto;box-shadow:0 6px 20px rgba(47,62,70,.22)}
+
+/* drawer + modal + toast */
+.scrim{position:fixed;inset:0;background:rgba(30,35,38,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(680px,100vw);background:var(--bg);box-shadow:-10px 0 40px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .25s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-h{display:flex;align-items:flex-start;gap:12px;padding:18px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.drawer-b{flex:1;overflow:auto;padding:18px 22px}
+.x{border:0;background:var(--line2);width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.x:hover{background:var(--line)}
+.meta{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13px;margin-bottom:16px}
+.meta dt{color:var(--muted)}.meta dd{margin:0;word-break:break-word}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.98);width:min(460px,92vw);background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.18s;z-index:60}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal h3{font-size:18px;margin-bottom:8px}
+.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:70}
+.toast{background:var(--slate);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:380px;font-size:13px;animation:tin .2s ease}
+.toast.err{background:var(--err)}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+.hide{display:none!important}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+.spin.dark{border-color:rgba(47,62,70,.2);border-top-color:var(--slate)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skeleton{background:linear-gradient(90deg,#eef1f0,#f7f9f8,#eef1f0);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:14px}
+@keyframes sk{to{background-position:-200% 0}}
+
+@media (max-width:1100px){.g4,.hero-tiles{grid-template-columns:repeat(2,1fr)}.g-run,.g-tpl,.g-leads,.g2,.g3{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:8px;padding:12px}.brand{padding:0 8px 0 0}.nav{flex-direction:row;flex-wrap:wrap}.side-foot{display:none}main{padding:18px 16px 50px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="https://www.hashfor.com/hashfor-Brand-logo.png" alt="" onerror="this.style.display='none'">
+      <div><b>HASHFOR</b><small>Email Sender</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-p="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
+      <a href="#/campaign" data-p="campaign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Campaign</a>
+      <a href="#/leads" data-p="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Leads<span class="count" id="nav-leads"></span></a>
+      <a href="#/emails" data-p="emails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Sent emails<span class="count" id="nav-sent"></span></a>
+      <a href="#/templates" data-p="templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Templates</a>
+      <a href="#/settings" data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <div class="live" id="live" onclick="location.hash='#/campaign'"><span class="dot" id="live-dot"></span><span id="live-text">No campaign running</span></div>
+      <div class="tiny">Sending from</div>
+      <div id="side-sender" style="font-weight:500;color:var(--ink2);word-break:break-all">–</div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeOverlays()"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="modal" id="modal"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ───────────────────────── helpers ───────────────────────── */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+};
+async function api(path, opts = {}) {
+  const o = {...opts};
+  if (o.json !== undefined) { o.body = JSON.stringify(o.json); o.headers = {"Content-Type": "application/json"}; delete o.json; }
+  const res = await fetch(path, o);
+  const ct = res.headers.get("content-type") || "";
+  const data = ct.includes("json") ? await res.json() : await res.text();
+  if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+  return data;
+}
+function toast(msg, err = false) {
+  const t = document.createElement("div");
+  t.className = "toast" + (err ? " err" : "");
+  t.textContent = msg;
+  $("#toasts").appendChild(t);
+  setTimeout(() => t.remove(), err ? 7000 : 3800);
+}
+const band = s => s === "" || s == null ? "" : (+s < STATE.bands.low_below ? "low" : +s < STATE.bands.high_from ? "medium" : "high");
+const fmtTime = iso => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleDateString(undefined, {month: "short", day: "numeric"}) + ", " + d.toLocaleTimeString(undefined, {hour: "2-digit", minute: "2-digit"}); };
+const STATUS_LABEL = {sent: "Sent", test_sent: "Test", previewed: "Preview", audit_failed: "Audit failed", send_failed: "Send failed"};
+const STAGE_LABEL = {queued: "Waiting", auditing: "Auditing…", audited: "Scored", sending: "Sending…", sent: "Sent", previewed: "Preview saved", failed: "Failed"};
+const TPL_LABEL = {low: "Low", medium: "Medium", high: "High"};
+function closeOverlays() { $("#drawer").classList.remove("on"); $("#modal").classList.remove("on"); $("#scrim").classList.remove("on"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlays(); });
+function confirmBox(title, html, okLabel, danger = false) {
+  return new Promise(res => {
+    const m = $("#modal");
+    m.innerHTML = `<h3>${esc(title)}</h3><div class="muted" style="margin-bottom:20px">${html}</div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" id="m-no">Cancel</button>
+      <button class="btn ${danger ? "danger" : "primary"}" id="m-ok">${esc(okLabel)}</button></div>`;
+    m.classList.add("on"); $("#scrim").classList.add("on");
+    const done = v => { closeOverlays(); res(v); };
+    $("#m-ok").onclick = () => done(true); $("#m-no").onclick = () => done(false);
+  });
+}
+
+/* ───────────────────────── state & routing ───────────────────────── */
+const STATE = {bands: {low_below: 50, high_from: 70}, run: null, overview: null, page: null};
+const PAGES = {dashboard: pageDashboard, campaign: pageCampaign, leads: pageLeads, emails: pageEmails, templates: pageTemplates, settings: pageSettings};
+let leaveGuard = null;
+async function route() {
+  const p = (location.hash.replace(/^#\/?/, "").split("?")[0]) || "dashboard";
+  const page = PAGES[p] ? p : "dashboard";
+  if (leaveGuard && STATE.page !== page && !(await leaveGuard())) { history.replaceState(null, "", "#/" + STATE.page); return; }
+  leaveGuard = null;
+  STATE.page = page;
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === page));
+  $("#main").innerHTML = "";
+  closeOverlays();
+  await PAGES[page]();
+}
+window.addEventListener("hashchange", route);
+
+function header(title, sub, actions = "") {
+  return `<div class="top"><div><h1>${esc(title)}</h1><p>${sub}</p></div><div class="row">${actions}</div></div>`;
+}
+
+/* ───────────────────────── live run polling ───────────────────────── */
+let pollTimer = null, wasRunning = false;
+async function poll() {
+  try {
+    const r = await api("/api/run");
+    STATE.run = r;
+    const running = !!r.running;
+    $("#live-dot").classList.toggle("pulse", running);
+    const done = (r.leads || []).filter(l => ["sent", "previewed", "failed"].includes(l.stage)).length;
+    $("#live-text").textContent = running ? (r.stopping ? "Stopping…" : `Running · ${done}/${r.total || 0}`) : "No campaign running";
+    if (STATE.page === "campaign") renderRunPanel();
+    if (wasRunning && !running) { refreshCounts(); if (STATE.page === "dashboard") pageDashboard(); toast(r.error ? "Run stopped: " + r.error : "Campaign run finished.", !!r.error); }
+    wasRunning = running;
+  } catch (e) { /* server restarting */ }
+  clearTimeout(pollTimer);
+  pollTimer = setTimeout(poll, STATE.run && STATE.run.running ? 1000 : 4000);
+}
+async function refreshCounts() {
+  try {
+    const o = await api("/api/overview");
+    STATE.overview = o;
+    $("#nav-sent").textContent = o.sent_total || "";
+    $("#nav-leads").textContent = o.lead_files || "";
+    $("#side-sender").textContent = o.sender && !o.sender.includes("yourdomain") ? o.sender : "Not set";
+  } catch (e) {}
+}
+
+/* ───────────────────────── Dashboard ───────────────────────── */
+async function pageDashboard() {
+  const main = $("#main");
+  main.innerHTML = header("Dashboard", "Your outreach at a glance.",
+    `<a class="btn primary lg" href="#/campaign">${icon.play}Start a campaign</a>`) + `<div class="skeleton" style="height:220px;border-radius:18px"></div>`;
+  let o, emails;
+  try { [o, emails] = await Promise.all([api("/api/overview"), api("/api/emails")]); }
+  catch (e) { main.innerHTML += `<div class="notice">${esc(e.message)}</div>`; return; }
+  if (STATE.page !== "dashboard") return;
+  STATE.overview = o;
+  const pct = o.daily_limit ? Math.min(100, Math.round(o.sent_today / o.daily_limit * 100)) : 0;
+  const C = 2 * Math.PI * 64;
+  const totalT = Object.values(o.by_template).reduce((a, b) => a + b, 0) || 1;
+  const todo = o.checks.filter(c => !c.ok);
+  const recent = emails.filter(e => e.status !== "previewed").slice(0, 6);
+  main.innerHTML = header("Dashboard", "Your outreach at a glance.",
+    `<a class="btn primary lg" href="#/campaign">${icon.play}Start a campaign</a>`) + `
+  <div class="hero">
+    <div class="row" style="align-items:flex-start;gap:28px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <div class="lbl">Overview</div>
+        <h2>AI visibility outreach</h2>
+        <div class="big">${o.sent_total}<small>emails sent</small></div>
+        <div class="row" style="margin-top:16px;flex-wrap:wrap;gap:8px">
+          <span class="pill"><span class="dot" style="background:${o.run && o.run.running ? "#aae6be" : "rgba(255,255,255,.6)"}"></span>${o.run && o.run.running ? "Campaign running" : "Ready to send"}</span>
+          <span class="pill">Sending from ${esc(o.sender && !o.sender.includes("yourdomain") ? o.sender : "— not set")}</span>
+        </div>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
+        <circle cx="75" cy="75" r="64" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}"/></svg>
+        <div class="c"><b>${o.sent_today}</b><span>of ${o.daily_limit} today</span></div>
+      </div>
+    </div>
+    <div class="hero-tiles">
+      <div class="hero-tile"><span>Average score</span><b>${o.avg_score ?? "–"}</b>${o.avg_score != null ? '<span style="display:inline;margin-left:4px">/100</span>' : ""}</div>
+      <div class="hero-tile"><span>Test emails</span><b>${o.tests}</b></div>
+      <div class="hero-tile"><span>Previews</span><b>${o.previewed}</b></div>
+      <div class="hero-tile"><span>Failed</span><b>${o.failed}</b></div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card">
+      <div class="card-h"><h3>${todo.length ? "Finish setting up" : "Setup complete"}</h3><span class="chip ${todo.length ? "medium" : "high"}">${o.checks.length - todo.length}/${o.checks.length}</span></div>
+      <div class="card-b">${o.checks.map(c => `<div class="check"><span class="ic ${c.ok ? "ok" : "no"}">${c.ok ? icon.check : icon.warn}</span>
+        <span style="flex:1">${esc(c.label)}</span>${c.ok ? "" : `<a class="btn sm" href="#/${{mailbox: "settings", sender: "settings", leads: "leads", templates: "templates"}[c.key]}">Fix</a>`}</div>`).join("")}</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Template mix</h3><span class="muted small">emails sent</span></div>
+      <div class="card-b">${["low", "medium", "high"].map(t => `
+        <div style="margin-bottom:16px"><div class="row" style="margin-bottom:6px"><span class="chip ${t}">${TPL_LABEL[t]}</span>
+        <span class="muted small">${t === "low" ? "score below " + STATE.bands.low_below : t === "medium" ? STATE.bands.low_below + "–" + (STATE.bands.high_from - 1) : STATE.bands.high_from + "+"}</span><span class="spacer"></span><b>${o.by_template[t]}</b></div>
+        <div class="bar"><i style="width:${o.by_template[t] / totalT * 100}%;background:var(--${t === "medium" ? "med" : t})"></i></div></div>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Recent emails</h3><a class="small" href="#/emails">View all</a></div>
+      ${recent.length ? `<table class="tbl">${recent.map(e => `<tr class="click" data-id="${e.id}"><td><div class="t-main">${esc(e.business_name || e.domain)}</div><div class="t-sub">${fmtTime(e.time)}</div></td>
+        <td style="text-align:right">${e.score ? `<span class="score ${band(e.score)}">${e.score}</span>` : `<span class="chip ${e.status}">${STATUS_LABEL[e.status] || e.status}</span>`}</td></tr>`).join("")}</table>`
+        : `<div class="empty">${icon.mail}<div>No emails sent yet.</div></div>`}
+    </div>
+  </div>`;
+  $$("tr[data-id]", main).forEach(tr => tr.onclick = () => openEmail(+tr.dataset.id, emails.find(x => x.id === +tr.dataset.id)));
+}
+
+/* ───────────────────────── Campaign ───────────────────────── */
+const RUNFORM = {file: "", mode: "preview", test_to: "", limit: "", refresh: false};
+async function pageCampaign() {
+  const main = $("#main");
+  let files = [];
+  try { files = await api("/api/leads"); } catch (e) {}
+  if (STATE.page !== "campaign") return;
+  files = files.filter(f => !f.error);
+  if (!RUNFORM.file || !files.find(f => f.name === RUNFORM.file)) RUNFORM.file = files[0]?.name || "";
+  if (!RUNFORM.test_to) { try { const s = await api("/api/settings"); RUNFORM.test_to = s.smtp.user || ""; } catch (e) {} }
+  const modes = [
+    ["preview", "Preview only", "Audits the websites and saves the emails. Nothing is sent."],
+    ["test", "Send tests to me", "Sends every email to your own address, so you see exactly what leads get."],
+    ["send", "Send to leads", "Emails each lead from your mailbox. Already-contacted leads are skipped."],
+  ];
+  main.innerHTML = header("Campaign", "Pick your leads, choose how to run, and watch each website get audited and emailed.") + `
+  <div class="grid g-run">
+    <div class="card" style="align-self:start">
+      <div class="card-h"><h3>New run</h3></div>
+      <div class="card-b">
+        ${files.length ? `
+        <label class="f"><span>Lead file</span>
+          <select class="in" id="r-file">${files.map(f => `<option value="${esc(f.name)}" ${f.name === RUNFORM.file ? "selected" : ""}>${esc(f.name)} · ${f.usable} leads</option>`).join("")}</select>
+          <small><a href="#/leads">Upload or view leads</a></small></label>
+        <span style="display:block;font-size:12.5px;font-weight:500;color:var(--ink2);margin-bottom:6px">How to run</span>
+        <div class="seg" id="r-mode">${modes.map(([k, t, d]) => `<button type="button" data-m="${k}" class="${RUNFORM.mode === k ? "on" : ""}"><i></i><div><b>${t}</b><span>${d}</span></div></button>`).join("")}</div>
+        <label class="f ${RUNFORM.mode === "test" ? "" : "hide"}" id="r-test-wrap" style="margin-top:14px"><span>Send test emails to</span>
+          <input class="in" id="r-test" type="email" placeholder="you@company.com" value="${esc(RUNFORM.test_to)}"></label>
+        <div class="grid g2" style="margin-top:14px;gap:12px">
+          <label class="f" style="margin:0"><span>Only the first</span><input class="in" id="r-limit" type="number" min="0" placeholder="All leads" value="${esc(RUNFORM.limit)}"></label>
+          <div class="f" style="margin:0"><span style="display:block;font-size:12.5px;font-weight:500;color:var(--ink2);margin-bottom:6px">Fresh audits</span>
+            <div class="row" style="height:42px"><label class="sw"><input type="checkbox" id="r-refresh" ${RUNFORM.refresh ? "checked" : ""}><span></span></label><span class="small muted">Ignore 30-day cache</span></div></div>
+        </div>
+        <button class="btn primary lg" id="r-start" style="width:100%;margin-top:20px">${icon.play}<span id="r-start-t">Start</span></button>
+        <p class="tiny muted" style="margin:10px 0 0;text-align:center">Sending waits 1–3 min between emails and stops at your daily limit.</p>`
+        : `<div class="empty">${icon.file}<div>Upload a lead CSV first.</div><a class="btn primary" style="margin-top:12px" href="#/leads">Upload leads</a></div>`}
+      </div>
+    </div>
+    <div class="card" id="run-panel"></div>
+  </div>`;
+  if (files.length) {
+    const startLabel = () => {
+      const f = files.find(x => x.name === RUNFORM.file); const n = Math.min(f?.usable || 0, +RUNFORM.limit || Infinity);
+      $("#r-start-t").textContent = RUNFORM.mode === "preview" ? `Preview ${n} email${n === 1 ? "" : "s"}` : RUNFORM.mode === "test" ? `Send ${n} test email${n === 1 ? "" : "s"} to me` : `Send to ${n} lead${n === 1 ? "" : "s"}`;
+    };
+    $("#r-file").onchange = e => { RUNFORM.file = e.target.value; startLabel(); };
+    $$("#r-mode button").forEach(b => b.onclick = () => {
+      RUNFORM.mode = b.dataset.m; $$("#r-mode button").forEach(x => x.classList.toggle("on", x === b));
+      $("#r-test-wrap").classList.toggle("hide", RUNFORM.mode !== "test"); startLabel();
+    });
+    $("#r-test").oninput = e => RUNFORM.test_to = e.target.value;
+    $("#r-limit").oninput = e => { RUNFORM.limit = e.target.value; startLabel(); };
+    $("#r-refresh").onchange = e => RUNFORM.refresh = e.target.checked;
+    $("#r-start").onclick = startRun;
+    startLabel();
+  }
+  renderRunPanel();
+}
+async function startRun() {
+  if (STATE.run && STATE.run.running) return toast("A run is already in progress.", true);
+  const f = RUNFORM;
+  if (f.mode === "send") {
+    const ok = await confirmBox("Send real emails?", `This emails the leads in <b>${esc(f.file)}</b>${f.limit ? ` (first ${esc(f.limit)})` : ""} from <b>${esc(STATE.overview?.sender || "your mailbox")}</b>. Leads you've already emailed are skipped.`, "Yes, send emails");
+    if (!ok) return;
+  }
+  const btn = $("#r-start"); btn.disabled = true;
+  try {
+    STATE.run = await api("/api/run", {method: "POST", json: {file: f.file, mode: f.mode, test_to: f.test_to, limit: +f.limit || 0, refresh: f.refresh}});
+    wasRunning = true; renderRunPanel(); poll();
+    toast(f.mode === "preview" ? "Preview started." : "Campaign started.");
+  } catch (e) { toast(e.message, true); }
+  finally { btn.disabled = false; }
+}
+let countdownTimer = null;
+function renderRunPanel() {
+  const el = $("#run-panel"); if (!el) return;
+  const r = STATE.run;
+  if (!r || !r.mode) {
+    el.innerHTML = `<div class="card-h"><h3>Live progress</h3><span class="chip queued">Idle</span></div>
+      <div class="empty">${icon.play.replace('fill="currentColor"', 'fill="#cad2c5"')}<div style="margin-top:6px">Start a run and each website will show up here as it's audited and emailed.</div></div>`;
+    return;
+  }
+  const leads = r.leads || [];
+  const done = leads.filter(l => ["sent", "previewed", "failed"].includes(l.stage)).length;
+  const sent = leads.filter(l => l.stage === "sent").length, prev = leads.filter(l => l.stage === "previewed").length, fail = leads.filter(l => l.stage === "failed").length;
+  const pct = r.total ? Math.round(done / r.total * 100) : (r.running ? 0 : 100);
+  const status = r.running ? (r.stopping ? ["medium", "Stopping…"] : ["auditing", "Running"]) : r.error ? ["failed", "Stopped"] : ["high", "Finished"];
+  const modeName = {preview: "Preview", test: "Test emails to " + (r.test_to || "you"), send: "Sending to leads"}[r.mode];
+  const cur = r.current != null ? leads[r.current] : null;
+  const keepScroll = $("#run-log")?.scrollTop, atBottom = $("#run-log") ? $("#run-log").scrollHeight - $("#run-log").scrollTop - $("#run-log").clientHeight < 30 : true;
+  el.innerHTML = `
+    <div class="card-h"><div><h3>Live progress</h3><div class="tiny muted">${esc(modeName)} · ${esc(r.file || "")}</div></div>
+      <div class="row"><span class="chip ${status[0]}"><span class="d"></span>${status[1]}</span>
+      ${r.running ? `<button class="btn sm danger" id="r-stop" ${r.stopping ? "disabled" : ""}>${icon.stop}Stop</button>` : ""}</div></div>
+    <div class="card-b">
+      <div class="row" style="margin-bottom:8px"><b style="font-family:var(--head);font-size:22px">${done}<span class="muted" style="font-size:14px;font-weight:500"> / ${r.total || 0} done</span></b><span class="spacer"></span>
+        <span class="chip sent">${sent} sent</span><span class="chip previewed">${prev} preview</span>${fail ? `<span class="chip failed">${fail} failed</span>` : ""}</div>
+      <div class="bar thick"><i style="width:${pct}%"></i></div>
+      ${r.running && cur ? `<div class="notice info" style="margin-top:14px">${r.waiting_until ? `<span class="spin dark"></span><div>Waiting before the next email · <b id="r-count">–</b></div>` : `<span class="spin dark"></span><div><b>${esc(STAGE_LABEL[cur.stage] || cur.stage)}</b> ${esc(cur.domain)} <span class="muted">(${esc(cur.email)})</span>${cur.stage === "auditing" ? '<div class="tiny muted">Audits take 30 seconds to a few minutes per website.</div>' : ""}</div>`}</div>` : ""}
+      ${r.error ? `<div class="notice" style="margin-top:14px">${icon.warn}<div>${esc(r.error)}</div></div>` : ""}
+    </div>
+    ${leads.length ? `<div class="scroll" style="max-height:340px;border-top:1px solid var(--line2)"><table class="tbl"><thead><tr><th>#</th><th>Website</th><th>Score</th><th>Template</th><th>Status</th></tr></thead><tbody>
+      ${leads.map((l, i) => `<tr><td class="muted">${i + 1}</td><td><div class="t-main">${esc(l.business || l.domain)}</div><div class="t-sub">${esc(l.email)}</div></td>
+      <td>${l.score != null ? `<span class="score ${band(l.score)}">${l.score}</span>` : '<span class="muted">–</span>'}</td>
+      <td>${l.template ? `<span class="chip ${l.template}">${TPL_LABEL[l.template]}</span>` : '<span class="muted">–</span>'}</td>
+      <td><span class="chip ${l.stage}" title="${esc(l.note || "")}">${["auditing", "sending"].includes(l.stage) ? '<span class="spin dark" style="width:11px;height:11px;border-width:2px"></span>' : '<span class="d"></span>'}${esc(STAGE_LABEL[l.stage] || l.stage)}</span></td></tr>`).join("")}
+    </tbody></table></div>` : ""}
+    <div class="logbox" id="run-log">${(r.log || []).map(l => `<div class="l-${l.level}"><time>${new Date(l.time * 1000).toLocaleTimeString()}</time>${esc(l.text)}</div>`).join("") || '<span class="l-muted">Activity will appear here…</span>'}</div>`;
+  const lg = $("#run-log"); if (lg) lg.scrollTop = atBottom ? lg.scrollHeight : keepScroll;
+  const stop = $("#r-stop");
+  if (stop) stop.onclick = async () => { if (await confirmBox("Stop this run?", "The website being processed right now finishes first. Leads not reached yet can be run later.", "Stop run", true)) { await api("/api/run/stop", {method: "POST"}); poll(); } };
+  clearInterval(countdownTimer);
+  if (r.waiting_until) {
+    const tick = () => { const s = Math.max(0, Math.round(r.waiting_until - Date.now() / 1000)); const c = $("#r-count"); if (c) c.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+    tick(); countdownTimer = setInterval(tick, 1000);
+  }
+}
+
+/* ───────────────────────── Leads ───────────────────────── */
+let LEADS_SEL = null;
+async function pageLeads() {
+  const main = $("#main");
+  main.innerHTML = header("Leads", "Upload CSV exports (Google Maps scrapers, CRMs…). Email and website columns are detected automatically.") + `
+  <div class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv" hidden>${icon.upload}<b>Drop a CSV here or click to upload</b>
+    <div class="muted small">Needs an email column and a website column. Rows without email or with only a Facebook/Instagram page are skipped.</div></div>
+  <div class="grid g-leads" style="margin-top:18px" id="leads-grid">
+    <div class="card" style="align-self:start"><div class="card-h"><h3>Lead files</h3></div><div id="files"><div class="card-b"><div class="skeleton"></div></div></div></div>
+    <div class="card" id="lead-detail"><div class="empty">${icon.file}<div>Select a file to see its leads.</div></div></div>
+  </div>`;
+  const drop = $("#drop"), input = $("#file");
+  drop.onclick = () => input.click();
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+  input.onchange = () => input.files[0] && upload(input.files[0]);
+  await loadFiles();
+}
+async function upload(file) {
+  const fd = new FormData(); fd.append("file", file);
+  $("#drop b").textContent = "Uploading…";
+  try {
+    const r = await fetch("/api/leads", {method: "POST", body: fd}); const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    toast(`${d.name}: ${d.usable} usable leads${d.skipped ? `, ${d.skipped} skipped` : ""}.`);
+    LEADS_SEL = d.name; await loadFiles(); refreshCounts();
+  } catch (e) { toast(e.message, true); }
+  finally { const b = $("#drop b"); if (b) b.textContent = "Drop a CSV here or click to upload"; $("#file").value = ""; }
+}
+async function loadFiles() {
+  const files = await api("/api/leads");
+  if (STATE.page !== "leads") return;
+  if (!files.length) { $("#files").innerHTML = `<div class="empty">No files yet.</div>`; return; }
+  if (!LEADS_SEL || !files.find(f => f.name === LEADS_SEL)) LEADS_SEL = files[0].name;
+  $("#files").innerHTML = `<table class="tbl">${files.map(f => `<tr class="click" data-f="${esc(f.name)}" style="${f.name === LEADS_SEL ? "background:var(--mist2)" : ""}">
+    <td><div class="t-main" style="word-break:break-all">${esc(f.name)}</div><div class="t-sub">${f.error ? '<span style="color:var(--err)">Missing email/website column</span>' : `${f.usable} usable · ${f.skipped} skipped`}</div></td></tr>`).join("")}</table>`;
+  $$("#files tr").forEach(tr => tr.onclick = () => { LEADS_SEL = tr.dataset.f; loadFiles(); });
+  showFile(LEADS_SEL);
+}
+async function showFile(name) {
+  const el = $("#lead-detail");
+  el.innerHTML = `<div class="card-b"><div class="skeleton" style="width:40%"></div></div>`;
+  let d;
+  try { d = await api("/api/leads/" + encodeURIComponent(name)); } catch (e) { el.innerHTML = `<div class="card-b"><div class="notice">${icon.warn}<div>${esc(e.message)}</div></div></div>`; return; }
+  const contacted = d.leads.filter(l => l.contacted).length;
+  el.innerHTML = `
+    <div class="card-h"><div><h3 style="word-break:break-all">${esc(d.name)}</h3><div class="tiny muted">${d.usable} usable · ${contacted} already contacted · ${d.skipped} skipped</div></div>
+      <div class="row"><button class="btn sm primary" id="lf-use">${icon.play}Use in campaign</button><button class="btn sm danger" id="lf-del">Delete</button></div></div>
+    ${Object.keys(d.reasons).length ? `<div class="card-b" style="padding-bottom:0"><div class="row" style="flex-wrap:wrap;gap:6px">${Object.entries(d.reasons).map(([r, n]) => `<span class="chip previewed">${n} × ${esc(r)}</span>`).join("")}</div></div>` : ""}
+    <div class="card-b" style="padding-bottom:10px"><input class="in" id="lf-q" placeholder="Search business, email or website…"></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Business</th><th>Email</th><th>Website</th><th></th></tr></thead><tbody id="lf-rows"></tbody></table></div>`;
+  const rows = q => d.leads.filter(l => !q || (l.business + l.email + l.domain + l.category).toLowerCase().includes(q.toLowerCase())).map(l => `
+    <tr><td><div class="t-main">${esc(l.business || "–")}</div><div class="t-sub">${esc(l.category)}</div></td><td>${esc(l.email)}</td>
+    <td><a href="${esc(l.website)}" target="_blank" rel="noopener">${esc(l.domain)}</a></td><td>${l.contacted ? '<span class="chip sent">Contacted</span>' : ""}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">No matches.</td></tr>`;
+  $("#lf-rows").innerHTML = rows("");
+  $("#lf-q").oninput = e => $("#lf-rows").innerHTML = rows(e.target.value);
+  $("#lf-use").onclick = () => { RUNFORM.file = d.name; location.hash = "#/campaign"; };
+  $("#lf-del").onclick = async () => {
+    if (!await confirmBox("Delete this file?", `<b>${esc(d.name)}</b> will be removed from the leads folder. Your sent-email history is kept.`, "Delete", true)) return;
+    try { await api("/api/leads/" + encodeURIComponent(d.name), {method: "DELETE"}); LEADS_SEL = null; toast("File deleted."); loadFiles(); refreshCounts(); } catch (e) { toast(e.message, true); }
+  };
+}
+
+/* ───────────────────────── Sent emails ───────────────────────── */
+const EMAILF = {status: "all", q: ""};
+async function pageEmails() {
+  const main = $("#main");
+  main.innerHTML = header("Sent emails", "Every email sent, tested or previewed. Click one to see exactly what the lead received.") + `<div class="card"><div class="card-b"><div class="skeleton"></div></div></div>`;
+  let all;
+  try { all = await api("/api/emails"); } catch (e) { toast(e.message, true); return; }
+  if (STATE.page !== "emails") return;
+  const groups = {all: () => true, sent: e => e.status === "sent", test_sent: e => e.status === "test_sent", previewed: e => e.status === "previewed", failed: e => e.status.endsWith("failed")};
+  const labels = {all: "All", sent: "Sent", test_sent: "Tests", previewed: "Previews", failed: "Failed"};
+  main.innerHTML = header("Sent emails", "Every email sent, tested or previewed. Click one to see exactly what the lead received.") + `
+    <div class="card">
+      <div class="card-h" style="flex-wrap:wrap">
+        <div class="tabs" id="em-tabs">${Object.keys(groups).map(k => `<button class="tab ${EMAILF.status === k ? "on" : ""}" data-k="${k}">${labels[k]} <span class="n">${all.filter(groups[k]).length}</span></button>`).join("")}</div>
+        <input class="in" id="em-q" placeholder="Search…" style="max-width:260px" value="${esc(EMAILF.q)}">
+      </div>
+      <div class="scroll" style="max-height:calc(100vh - 230px)"><table class="tbl"><thead><tr><th>When</th><th>Business</th><th>Email</th><th>Score</th><th>Template</th><th>Status</th></tr></thead><tbody id="em-rows"></tbody></table></div>
+    </div>`;
+  const draw = () => {
+    const q = EMAILF.q.toLowerCase();
+    const list = all.filter(groups[EMAILF.status]).filter(e => !q || (e.business_name + e.email + e.domain + e.note).toLowerCase().includes(q));
+    $("#em-rows").innerHTML = list.map(e => `<tr class="click" data-id="${e.id}">
+      <td class="muted small" style="white-space:nowrap">${fmtTime(e.time)}</td>
+      <td><div class="t-main">${esc(e.business_name || e.domain)}</div><div class="t-sub">${esc(e.domain)}</div></td>
+      <td>${esc(e.email)}${e.status === "test_sent" ? `<div class="t-sub">${esc(e.note)}</div>` : ""}</td>
+      <td>${e.score ? `<span class="score ${band(e.score)}">${e.score}</span>` : '<span class="muted">–</span>'}</td>
+      <td>${e.template ? `<span class="chip ${e.template}">${TPL_LABEL[e.template] || e.template}</span>` : '<span class="muted">–</span>'}</td>
+      <td><span class="chip ${e.status}"><span class="d"></span>${STATUS_LABEL[e.status] || esc(e.status)}</span></td></tr>`).join("")
+      || `<tr><td colspan="6"><div class="empty">${icon.mail}<div>No emails here yet.</div></div></td></tr>`;
+    $$("#em-rows tr[data-id]").forEach(tr => tr.onclick = () => openEmail(+tr.dataset.id, all.find(x => x.id === +tr.dataset.id)));
+  };
+  $$("#em-tabs .tab").forEach(b => b.onclick = () => { EMAILF.status = b.dataset.k; $$("#em-tabs .tab").forEach(x => x.classList.toggle("on", x === b)); draw(); });
+  $("#em-q").oninput = e => { EMAILF.q = e.target.value; draw(); };
+  draw();
+}
+async function openEmail(id, e) {
+  const d = $("#drawer");
+  d.innerHTML = `<div class="drawer-h"><div style="flex:1;min-width:0"><div class="row" style="gap:8px;margin-bottom:4px"><span class="chip ${e.status}"><span class="d"></span>${STATUS_LABEL[e.status] || esc(e.status)}</span>${e.template ? `<span class="chip ${e.template}">${TPL_LABEL[e.template]} template</span>` : ""}</div>
+    <h3 style="font-size:18px">${esc(e.business_name || e.domain)}</h3><div class="muted small">${fmtTime(e.time)}</div></div><button class="x" onclick="closeOverlays()">${icon.x}</button></div>
+    <div class="drawer-b"><dl class="meta"><dt>To</dt><dd>${esc(e.status === "test_sent" ? e.note.replace("test copy to ", "") + " (test)" : e.email)}</dd><dt>Lead</dt><dd>${esc(e.email)}</dd>
+      <dt>Website</dt><dd><a href="${esc(e.website)}" target="_blank" rel="noopener">${esc(e.domain)}</a></dd>
+      <dt>Score</dt><dd>${e.score ? `<span class="score ${band(e.score)}">${e.score}</span> / 100` : "–"}</dd>
+      ${e.note && e.status !== "test_sent" ? `<dt>Note</dt><dd style="color:var(--err)">${esc(e.note)}</dd>` : ""}</dl>
+      <div id="mail-view"><div class="skeleton" style="height:420px;border-radius:12px"></div></div></div>`;
+  d.classList.add("on"); $("#scrim").classList.add("on");
+  const mv = $("#mail-view");
+  if (!e.has_copy) { mv.innerHTML = `<div class="notice info">${icon.info}<div>No saved copy for this one. Copies are kept for emails created with this app (older test runs weren't saved).</div></div>`; return; }
+  try {
+    const html = await api(`/api/emails/${id}/html`);
+    mv.innerHTML = `<iframe class="mail" id="mail-frame" sandbox="allow-popups allow-same-origin"></iframe>`;
+    const fr = $("#mail-frame"); fr.srcdoc = html;
+    fr.onload = () => { fr.style.height = (fr.contentDocument.documentElement.scrollHeight + 10) + "px"; };
+  } catch (err) { mv.innerHTML = `<div class="notice">${icon.warn}<div>${esc(err.message)}</div></div>`; }
+}
+
+/* ───────────────────────── Templates ───────────────────────── */
+let TPL = null, TPL_SEL = "low", TPL_ORIG = null;
+const PLACEHOLDERS = ["greeting", "business_name", "first_name", "domain", "website", "city", "category", "score", "findability", "readability", "selectability", "issue_count", "sender_name", "company_name", "score_image", "cta_button"];
+async function pageTemplates() {
+  const main = $("#main");
+  main.innerHTML = header("Templates", "One email per score range. The picture and button are added where you place <span class='kbd'>{{ score_image }}</span> and <span class='kbd'>{{ cta_button }}</span>.") + `<div class="skeleton" style="height:400px"></div>`;
+  try { TPL = await api("/api/templates"); } catch (e) { toast(e.message, true); return; }
+  if (STATE.page !== "templates") return;
+  TPL_ORIG = JSON.parse(JSON.stringify(TPL));
+  const dirty = () => ["low", "medium", "high"].some(k => TPL[k].subject !== TPL_ORIG[k].subject || TPL[k].body !== TPL_ORIG[k].body);
+  leaveGuard = async () => !dirty() || await confirmBox("Leave without saving?", "You have unsaved template changes.", "Discard changes", true);
+  main.innerHTML = header("Templates", "One email per score range. The picture and button are added where you place <span class='kbd'>{{ score_image }}</span> and <span class='kbd'>{{ cta_button }}</span>.",
+    `<button class="btn" id="t-revert">Revert</button><button class="btn primary" id="t-save">Save template</button>`) + `
+    <div class="tabs" id="t-tabs" style="margin-bottom:16px"></div>
+    <div class="grid g-tpl">
+      <div class="card"><div class="card-b">
+        <label class="f"><span>Subject line</span><input class="in" id="t-subject"></label>
+        <label class="f" style="margin-bottom:10px"><span>Email body (HTML)</span><textarea class="in code" id="t-body" spellcheck="false"></textarea></label>
+        <div class="tiny muted" style="margin-bottom:6px">Click to insert at the cursor:</div>
+        <div class="ph">${PLACEHOLDERS.map(p => `<button type="button" data-p="${p}">{{ ${p} }}</button>`).join("")}</div>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Live preview</h3><span class="muted small" id="t-pv-sub"></span></div>
+        <div class="card-b" style="padding:0"><div style="padding:12px 18px;border-bottom:1px solid var(--line2)"><span class="muted small">Subject:</span> <b id="t-pv-subject"></b></div>
+        <iframe class="mail" id="t-frame" style="border-radius:0 0 14px 14px;min-height:600px" sandbox="allow-same-origin"></iframe></div></div>
+    </div>`;
+  const tabs = () => $("#t-tabs").innerHTML = ["low", "medium", "high"].map(k => `<button class="tab ${k === TPL_SEL ? "on" : ""}" data-k="${k}"><span class="chip ${k}" style="padding:1px 8px">${TPL_LABEL[k]}</span>score ${esc(TPL[k].range)}${TPL[k].subject !== TPL_ORIG[k].subject || TPL[k].body !== TPL_ORIG[k].body ? " ●" : ""}</button>`).join("");
+  const load = () => { $("#t-subject").value = TPL[TPL_SEL].subject; $("#t-body").value = TPL[TPL_SEL].body; tabs(); bindTabs(); preview(); };
+  const bindTabs = () => $$("#t-tabs .tab").forEach(b => b.onclick = () => { TPL_SEL = b.dataset.k; load(); });
+  let pvTimer = null, pvSeq = 0;
+  const preview = () => {
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(async () => {
+      const seq = ++pvSeq;
+      try {
+        const r = await api(`/api/templates/${TPL_SEL}/preview`, {method: "POST", json: {subject: TPL[TPL_SEL].subject, body: TPL[TPL_SEL].body}});
+        if (seq !== pvSeq) return;
+        $("#t-pv-subject").textContent = r.subject; $("#t-pv-sub").textContent = `Sample lead · score ${r.score}`;
+        const fr = $("#t-frame"); fr.srcdoc = r.html; fr.onload = () => fr.style.height = (fr.contentDocument.documentElement.scrollHeight + 10) + "px";
+      } catch (e) { if (seq === pvSeq) { $("#t-pv-subject").textContent = "⚠ " + e.message; } }
+    }, 350);
+  };
+  const changed = () => { TPL[TPL_SEL].subject = $("#t-subject").value; TPL[TPL_SEL].body = $("#t-body").value; tabs(); bindTabs(); preview(); };
+  $("#t-subject").oninput = changed; $("#t-body").oninput = changed;
+  let lastFocus = $("#t-body");
+  $("#t-subject").onfocus = e => lastFocus = e.target; $("#t-body").onfocus = e => lastFocus = e.target;
+  $$(".ph button").forEach(b => b.onclick = () => {
+    const el = lastFocus, ins = `{{ ${b.dataset.p} }}`, s = el.selectionStart ?? el.value.length;
+    el.value = el.value.slice(0, s) + ins + el.value.slice(el.selectionEnd ?? s); el.focus(); el.selectionStart = el.selectionEnd = s + ins.length; changed();
+  });
+  $("#t-save").onclick = async () => {
+    try { await api(`/api/templates/${TPL_SEL}`, {method: "PUT", json: TPL[TPL_SEL]}); TPL_ORIG[TPL_SEL] = {...TPL[TPL_SEL]}; tabs(); bindTabs(); toast(`${TPL_LABEL[TPL_SEL]} template saved.`); }
+    catch (e) { toast(e.message, true); }
+  };
+  $("#t-revert").onclick = () => { TPL[TPL_SEL] = {...TPL_ORIG[TPL_SEL]}; load(); };
+  load();
+}
+
+/* ───────────────────────── Settings ───────────────────────── */
+async function pageSettings() {
+  const main = $("#main");
+  let s;
+  try { s = await api("/api/settings"); } catch (e) { toast(e.message, true); return; }
+  if (STATE.page !== "settings") return;
+  const c = s.config;
+  const presets = {"Gmail / Google Workspace": ["smtp.gmail.com", 587], "Outlook / Microsoft 365": ["smtp.office365.com", 587], "Zoho": ["smtp.zoho.com", 587], "cPanel / other (SSL)": ["mail.yourdomain.com", 465]};
+  main.innerHTML = header("Settings", "Your mailbox, sender details and sending rules. Saved on this computer only.") + `
+    ${s.problems.length ? `<div class="notice" style="margin-bottom:16px">${icon.warn}<div>${s.problems.map(esc).join("<br>")}</div></div>` : ""}
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><h3>Mailbox</h3><span class="chip ${s.smtp.password_set ? "high" : "medium"}">${s.smtp.password_set ? "Password saved" : "Not connected"}</span></div><div class="card-b">
+        <div class="presets">${Object.entries(presets).map(([n, [h, p]]) => `<button class="btn sm" type="button" data-h="${h}" data-p="${p}">${n}</button>`).join("")}</div>
+        <div class="grid" style="grid-template-columns:1fr 110px;gap:12px">
+          <label class="f"><span>SMTP server</span><input class="in" id="s-host" value="${esc(s.smtp.host)}" placeholder="smtp.gmail.com"></label>
+          <label class="f"><span>Port</span><input class="in" id="s-port" value="${esc(s.smtp.port)}" placeholder="587"></label>
+        </div>
+        <label class="f"><span>Mailbox email (login)</span><input class="in" id="s-user" type="email" value="${esc(s.smtp.user)}" placeholder="you@hashfor.com"></label>
+        <label class="f"><span>App password</span><input class="in" id="s-pass" type="password" autocomplete="new-password" placeholder="${s.smtp.password_set ? "•••••••••••••••• saved (type to replace)" : "16-letter app password"}">
+          <small>Gmail/Workspace: Google Account → Security → 2-Step Verification → App passwords. Your normal password won't work.</small></label>
+        <button class="btn" id="s-test" type="button">Test connection</button> <span id="s-test-r" class="small"></span>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Sender</h3></div><div class="card-b">
+        <label class="f"><span>From name</span><input class="in" id="s-name" value="${esc(c.sender.name)}" placeholder="Raamiz from Hashfor"></label>
+        <label class="f"><span>From email</span><input class="in" id="s-email" type="email" value="${esc(c.sender.email.includes("yourdomain") ? "" : c.sender.email)}" placeholder="Same as mailbox email">
+          <small><a href="#" id="s-same">Use mailbox email</a> · must be the mailbox you log in with (or an alias of it).</small>
+          <small id="s-from-warn" style="display:none;color:#a15c07;font-weight:600;margin-top:4px"></small></label>
+        <label class="f"><span>Reply-to (optional)</span><input class="in" id="s-reply" type="email" value="${esc(c.sender.reply_to || "")}" placeholder="Replies go to the From email"></label>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Company</h3></div><div class="card-b">
+        <label class="f"><span>Company name</span><input class="in" id="s-cname" value="${esc(c.company.name)}"></label>
+        <label class="f"><span>Website</span><input class="in" id="s-cweb" value="${esc(c.company.website)}"></label>
+        <label class="f"><span>Postal address (optional)</span><input class="in" id="s-caddr" value="${esc(c.company.address || "")}" placeholder="Shown in the footer only if filled in">
+          <small>US anti-spam law (CAN-SPAM) asks for one in marketing emails; a P.O. box or virtual address is enough.</small></label>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Score → template</h3></div><div class="card-b">
+        <div class="band-bar" id="s-band"></div>
+        <div class="grid g2" style="gap:12px">
+          <label class="f"><span>Low template below</span><input class="in" id="s-low" type="number" min="1" max="99" value="${c.score_bands.low_below}"></label>
+          <label class="f"><span>High template from</span><input class="in" id="s-high" type="number" min="2" max="100" value="${c.score_bands.high_from}"></label>
+        </div>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Sending rules</h3></div><div class="card-b">
+        <div class="grid g3" style="gap:12px">
+          <label class="f"><span>Daily limit</span><input class="in" id="s-limit" type="number" min="1" value="${c.sending.daily_limit}"></label>
+          <label class="f"><span>Min wait (sec)</span><input class="in" id="s-dmin" type="number" min="0" value="${c.sending.delay_seconds_min}"></label>
+          <label class="f"><span>Max wait (sec)</span><input class="in" id="s-dmax" type="number" min="0" value="${c.sending.delay_seconds_max}"></label>
+        </div>
+        <div class="toggle"><div><b>Skip leads already emailed</b><div class="tiny muted">Never email the same address or website twice.</div></div><label class="sw"><input type="checkbox" id="s-skip" ${c.sending.skip_already_contacted ? "checked" : ""}><span></span></label></div>
+        <div class="toggle"><div><b>Score picture in email</b><div class="tiny muted">The branded score card under the message.</div></div><label class="sw"><input type="checkbox" id="s-img" ${c.sending.score_image !== false ? "checked" : ""}><span></span></label></div>
+        <div class="toggle"><div><b>Attach PDF report</b><div class="tiny muted">Full issue list as a PDF attachment.</div></div><label class="sw"><input type="checkbox" id="s-pdf" ${c.sending.attach_pdf_report ? "checked" : ""}><span></span></label></div>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Audit</h3></div><div class="card-b">
+        <div class="grid g3" style="gap:12px">
+          <label class="f"><span>Pages per site</span><input class="in" id="s-pages" type="number" min="1" max="50" value="${c.audit.max_pages}"></label>
+          <label class="f"><span>Timeout (min)</span><input class="in" id="s-timeout" type="number" min="1" value="${c.audit.timeout_minutes}"></label>
+          <label class="f"><span>Retries</span><input class="in" id="s-retries" type="number" min="0" max="5" value="${c.audit.retries}"></label>
+        </div>
+        <div class="tiny muted">hashfor.com audits 20 pages. Fewer pages = faster runs.</div>
+      </div></div>
+      <div class="card" style="grid-column:1/-1"><div class="card-h"><h3>Do not contact</h3><span class="muted small">emails, domains or websites, one per line</span></div><div class="card-b">
+        <textarea class="in" id="s-dnc" rows="5" placeholder="owner@business.com&#10;business.com">${esc(s.dnc)}</textarea>
+        <div class="tiny muted" style="margin-top:6px">Add anyone who replies “stop”. These are skipped in every run.</div>
+      </div></div>
+    </div>
+    <div class="sticky-save"><button class="btn primary lg" id="s-save">Save settings</button></div>`;
+  const drawBand = () => {
+    const lo = +$("#s-low").value || 0, hi = +$("#s-high").value || 0;
+    $("#s-band").innerHTML = `<div class="b-low" style="width:${lo}%">Low · 0–${lo - 1}</div><div class="b-med" style="width:${Math.max(0, hi - lo)}%">Medium · ${lo}–${hi - 1}</div><div class="b-high" style="width:${100 - hi}%">High · ${hi}+</div>`;
+  };
+  $("#s-low").oninput = drawBand; $("#s-high").oninput = drawBand; drawBand();
+  $$(".presets button").forEach(b => b.onclick = () => { $("#s-host").value = b.dataset.h; $("#s-port").value = b.dataset.p; });
+  const fromWarn = () => {
+    const u = $("#s-user").value.trim().toLowerCase(), f = $("#s-email").value.trim().toLowerCase(), w = $("#s-from-warn");
+    const differ = u && f && u !== f;
+    w.style.display = differ ? "block" : "none";
+    w.textContent = differ ? `⚠ From differs from the login mailbox (${u}). Unless ${f} is added as a "Send mail as" alias in that mailbox, Gmail/Outlook will send from ${u} instead.` : "";
+  };
+  $("#s-same").onclick = e => { e.preventDefault(); $("#s-email").value = $("#s-user").value; fromWarn(); };
+  $("#s-user").addEventListener("input", fromWarn); $("#s-email").addEventListener("input", fromWarn); fromWarn();
+  $("#s-test").onclick = async () => {
+    const r = $("#s-test-r"); r.innerHTML = '<span class="spin dark" style="display:inline-block;vertical-align:middle"></span> Connecting…'; r.style.color = "";
+    try { const d = await api("/api/settings/test-mailbox", {method: "POST", json: {host: $("#s-host").value, port: $("#s-port").value, user: $("#s-user").value, password: $("#s-pass").value}}); r.textContent = "✓ " + d.message; r.style.color = "var(--high)"; }
+    catch (e) { r.textContent = e.message; r.style.color = "var(--err)"; }
+  };
+  $("#s-save").onclick = async () => {
+    const v = id => $(id).value.trim();
+    const body = {
+      sender: {name: v("#s-name"), email: v("#s-email") || v("#s-user"), reply_to: v("#s-reply")},
+      company: {name: v("#s-cname"), website: v("#s-cweb"), address: v("#s-caddr")},
+      score_bands: {low_below: v("#s-low"), high_from: v("#s-high")},
+      sending: {daily_limit: v("#s-limit"), delay_seconds_min: v("#s-dmin"), delay_seconds_max: v("#s-dmax"),
+        skip_already_contacted: $("#s-skip").checked, score_image: $("#s-img").checked, attach_pdf_report: $("#s-pdf").checked},
+      audit: {max_pages: v("#s-pages"), timeout_minutes: v("#s-timeout"), retries: v("#s-retries")},
+      smtp: {host: v("#s-host"), port: v("#s-port"), user: v("#s-user"), password: $("#s-pass").value},
+      dnc: $("#s-dnc").value,
+    };
+    try { await api("/api/settings", {method: "POST", json: body}); toast("Settings saved."); await loadBands(); refreshCounts(); pageSettings(); }
+    catch (e) { toast(e.message, true); }
+  };
+}
+
+/* ───────────────────────── boot ───────────────────────── */
+async function loadBands() { try { const s = await api("/api/settings"); STATE.bands = s.config.score_bands; } catch (e) {} }
+(async () => { await loadBands(); await refreshCounts(); route(); poll(); })();
+</script>
+</body>
+</html>

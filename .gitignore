@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+output/
+data/audits/
+data/sent_log.csv

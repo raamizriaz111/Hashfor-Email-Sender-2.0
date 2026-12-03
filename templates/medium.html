@@ -1,0 +1,18 @@
+Subject: {{ business_name }}: AI finds you, but recommends competitors ({{ score }}/100)
+---
+<p style="margin:0 0 14px 0;">{{ greeting }},</p>
+
+<p style="margin:0 0 14px 0;">We audited <a href="{{ website }}" style="color:#354f52;font-weight:600;">{{ domain }}</a> for AI visibility
+and it scored <b>{{ score }}/100</b>. ChatGPT and Google's AI can find your website, but when someone asks for the best
+{{ category or "business" }}{% if city %} in {{ city }}{% endif %}, they usually recommend someone else.</p>
+
+<p style="margin:0 0 22px 0;">You're close. A few targeted fixes would push you past 70, where AI starts recommending you.
+Reply <b>"YES"</b> and I'll send your free fix plan.</p>
+
+{{ score_image }}
+
+{{ cta_button }}
+
+<p style="margin:26px 0 0 0;">Best,<br>
+<b>{{ sender_name }}</b><br>
+<span style="color:#636363;">{{ company_name }} · <a href="{{ company_website }}" style="color:#354f52;">{{ company_website_display }}</a></span></p>

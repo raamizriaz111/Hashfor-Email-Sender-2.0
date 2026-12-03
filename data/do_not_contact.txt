@@ -1,0 +1,2 @@
+# One per line: email addresses, domains or websites that must never be emailed.
+
