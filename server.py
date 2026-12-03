@@ -34,7 +34,7 @@ LEADS = ROOT / "leads"
 ENV = ROOT / ".env"
 CONFIG = ROOT / "config.yaml"
 TEMPLATES = ("low", "medium", "high")
-PORT = int(os.getenv("PORT", "8787"))
+PORT = int("8787")
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
