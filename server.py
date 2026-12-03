@@ -459,4 +459,4 @@ if __name__ == "__main__":
     print(f"\n  Hashfor Email Sender is running → {url}\n  (Press Ctrl+C to stop)\n")
     if "--no-browser" not in sys.argv:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
-    app.run(host="127.0.0.1", port=PORT, debug=False, threaded=True)
+    app.run(host="0.0.0.0", port=PORT, debug=False, threaded=True)
